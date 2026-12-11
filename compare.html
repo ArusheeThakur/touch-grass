@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch Grass.exe — Static Preview</title>
+<style>
+  :root { --cream: #f3ead2; --ink: #4a4436; --ink-soft: #8a8270; --pill: rgba(255,255,255,.55); }
+  * { box-sizing: border-box; }
+  /* page gradient sampled from the photo's own edges so the frame dissolves into it */
+  html, body { margin: 0; height: 100%; color: var(--ink);
+    background: linear-gradient(118deg, #fbf4e1 0%, #f2e9d0 45%, #e7d8b7 100%) fixed;
+    font: 500 13px/1.2 ui-sans-serif, -apple-system, "Helvetica Neue", sans-serif; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .stage { position: relative; width: min(100vw, calc(100vh * 2720 / 1530)); aspect-ratio: 2720 / 1530;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect; }
+  .view { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; }
+  .view.on { opacity: 1; }
+  .view img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px;
+    padding: 3px; border-radius: 999px; background: var(--pill); backdrop-filter: blur(10px);
+    box-shadow: 0 1px 2px rgba(60,50,20,.08), inset 0 0 0 1px rgba(60,50,20,.06); }
+  nav button { border: 0; background: none; color: var(--ink-soft); font: inherit; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  nav button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(60,50,20,.12); }
+  nav kbd { font: inherit; opacity: .45; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="view" data-view="clean">
+      <img src="assets/web/keyboard-clean.webp" alt="Clean keyboard">
+    </div>
+    <div class="view on" data-view="botanical">
+      <img src="assets/web/keyboard-clean.webp" alt="">
+      <img src="assets/web/contact-shadow.webp" alt="">
+      <img src="assets/web/moss.webp" alt="">
+      <img src="assets/web/grass.webp" alt="">
+      <img src="assets/web/leaves.webp" alt="">
+      <img src="assets/web/flowers.webp" alt="Reconstructed botanical keyboard">
+    </div>
+    <div class="view" data-view="hero">
+      <img src="assets/web/keyboard-hero.webp" alt="Original hero reference">
+    </div>
+  </div>
+  <nav>
+    <button data-target="clean" aria-pressed="false">Clean<kbd>1</kbd></button>
+    <button data-target="botanical" aria-pressed="true">Reconstructed<kbd>2</kbd></button>
+    <button data-target="hero" aria-pressed="false">Hero<kbd>3</kbd></button>
+  </nav>
+<script>
+  const btns = [...document.querySelectorAll('nav button')];
+  const show = (v) => {
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.dataset.view === v));
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.target === v));
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.target)));
+  addEventListener('keydown', (e) => { const v = { 1: 'clean', 2: 'botanical', 3: 'hero' }[e.key]; if (v) show(v); });
+</script>
+</body>
+</html>
